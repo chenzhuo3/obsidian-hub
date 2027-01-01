@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Obsidian Hub snapshot on schedule
+
+[Timer]
+OnCalendar=__SNAPSHOT_SCHEDULE__
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

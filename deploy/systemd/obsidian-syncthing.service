@@ -1,0 +1,21 @@
+[Unit]
+Description=Obsidian Hub Syncthing (Tailscale only)
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=__DATA_ROOT__
+User=__SERVICE_USER__
+Group=__SERVICE_USER__
+Environment=HOME=__DATA_ROOT__
+ExecStart=/usr/bin/syncthing serve --no-browser --no-restart --home=__DATA_ROOT__/state/syncthing --gui-address=127.0.0.1:__SYNCTHING_GUI_PORT__
+Restart=on-failure
+RestartSec=5
+MemoryMax=__SYNCTHING_MEMORY_MAX__
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=__DATA_ROOT__
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

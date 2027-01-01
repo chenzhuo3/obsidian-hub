@@ -1,0 +1,31 @@
+# 秘密与本地配置
+config/hub.env
+secrets.env
+tokens.json
+agent-tokens.txt
+*.key
+*.pem
+*.p12
+*.pfx
+.env
+
+# 数据与备份（永不进代码仓库）
+vault/
+snapshots/
+state/
+audit/
+*.tar.gz
+*.tar.zst
+backup-*/
+
+# 构建产物
+bin/
+dist/
+*.test
+coverage.out
+
+# 编辑器与系统
+.DS_Store
+Thumbs.db
+*.tmp
+*~

@@ -1,0 +1,15 @@
+[Unit]
+Description=Obsidian Hub Git snapshot
+After=obsidian-syncthing.service
+
+[Service]
+WorkingDirectory=__DATA_ROOT__
+Type=oneshot
+User=__SERVICE_USER__
+Group=__SERVICE_USER__
+EnvironmentFile=/etc/obsidian-hub/hub.env
+ExecStart=__INSTALL_ROOT__/current/scripts/snapshot.sh
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=__DATA_ROOT__
+PrivateTmp=true

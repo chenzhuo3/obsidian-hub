@@ -1,0 +1,27 @@
+[Unit]
+Description=Obsidian Hub MCP (Tailscale only)
+After=network-online.target tailscaled.service obsidian-syncthing.service
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=__DATA_ROOT__
+User=__SERVICE_USER__
+Group=__SERVICE_USER__
+Environment=OBSIDIAN_BIND_ADDR=__HUB_TS_IP__:__MCP_PORT__
+Environment=OBSIDIAN_VAULT_DIR=__DATA_ROOT__/vault
+Environment=OBSIDIAN_STATE_DIR=__DATA_ROOT__/state
+Environment=OBSIDIAN_TOKENS_FILE=/etc/obsidian-hub/tokens.json
+Environment=OBSIDIAN_SYNCTHING_URL=http://127.0.0.1:__SYNCTHING_GUI_PORT__
+Environment=OBSIDIAN_EXCLUDE_PREFIXES=密钥
+EnvironmentFile=-/etc/obsidian-hub/secrets.env
+ExecStart=__INSTALL_ROOT__/current/bin/obsidian-mcp
+Restart=on-failure
+RestartSec=5
+MemoryMax=__MCP_MEMORY_MAX__
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=__DATA_ROOT__
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
